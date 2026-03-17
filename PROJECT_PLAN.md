@@ -11,13 +11,13 @@
 ---
 
 ## Phase 1: Project Setup & Infrastructure
-- [ ] Initialize uv project (`uv init`)
-- [ ] Create virtual environment with uv
-- [ ] Initialize git repository
-- [ ] Create remote repository on GitHub
-- [ ] Set up .gitignore for Python projects
-- [ ] Define project folder structure
-- [ ] Install initial dependencies: nba_api, pandas, numpy, scikit-learn
+- [x] Initialize uv project (`uv init`)
+- [x] Create virtual environment with uv
+- [x] Initialize git repository
+- [x] Create remote repository on GitHub
+- [x] Set up .gitignore for Python projects
+- [x] Define project folder structure
+- [x] Install initial dependencies: nba_api, pandas, numpy, scikit-learn
 
 **Commands to Learn**:
 - `uv init` - Initialize project with pyproject.toml
@@ -25,12 +25,21 @@
 - `uv add <package>` - Add dependencies to project
 - `git init`, `git add`, `git commit`, `git remote add origin`, `git push`
 
+**Git Commands You Already Ran (What They Mean)**:
+- `git init`: Turns the current folder into a Git repository by creating `.git/`.
+- `git add .`: Stages your current file changes so they are included in the next commit.
+- `git commit -m "..."`: Saves a snapshot of the staged changes in local history.
+- `git remote add origin <url>`: Connects your local repository to your GitHub repository URL.
+- `git branch -M main`: Renames your local branch to `main` (or forces that name).
+- `git push -u origin main`: Uploads local `main` to GitHub and sets upstream tracking.
+- `main...origin/main` in status output: Your local `main` and GitHub `main` are connected and currently in sync.
+
 ---
 
 ## Phase 2: Data Collection & Exploration
-- [ ] Explore nba_api documentation and examples
+- [x] Explore nba_api documentation and examples
 - [ ] Test API with single player game log
-- [ ] Understand PlayerGameLog endpoint and parameters
+- [x] Understand PlayerGameLog endpoint and parameters
 - [ ] Get list of all active NBA players for current season
 - [ ] Pull full season game logs for all players
 - [ ] Examine data structure and available fields
@@ -42,6 +51,13 @@
 - `nba_api.stats.static.players` for player info
 - Season ID format (e.g., "2025-26" for current season)
 - pandas DataFrames for data manipulation
+
+**Phase 2 Kickoff Notes (Completed)**:
+- `PlayerGameLog` required parameters: `PlayerID`, `Season`, `SeasonType`.
+- Useful optional filters: `DateFrom`, `DateTo`, `LeagueID`.
+- Primary output fields include your focus stats: `PTS`, `REB`, `AST`.
+- Suggested first pull target: `Season="2025-26"`, `SeasonType="Regular Season"`.
+- Suggested first storage format for learning/debugging: CSV (can migrate to SQLite/Parquet later).
 
 ---
 
@@ -156,19 +172,21 @@ NBA_stats/
 ---
 
 ## Current Status
-**Phase**: Phase 1 - Project Setup
+**Phase**: Phase 2 - Data Collection & Exploration
 **Next Steps**: 
-1. Initialize uv project
-2. Set up git repository
-3. Create project structure
-4. Connect to GitHub
+1. Run first single-player game-log test pull for `2025-26` Regular Season
+2. Verify output columns and confirm `PTS`, `REB`, `AST` quality
+3. Pull active player list and estimate full-season request volume
+4. Lock in CSV schema for raw and processed data files
 
 ---
 
 ## Notes & Learnings
 *(Add notes as you work through the project)*
 
-- 
+- 2026-03-15: Phase 1 setup complete (uv, virtual environment, dependencies, GitHub remote, initial push).
+- Git mental model: working directory -> staging area (`git add`) -> local history (`git commit`) -> remote history (`git push`).
+- 2026-03-15: Phase 2 started. Reviewed `PlayerGameLog` docs and confirmed required params and relevant fields for PTS/REB/AST analysis.
 
 ---
 
